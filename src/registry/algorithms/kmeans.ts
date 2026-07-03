@@ -1,0 +1,51 @@
+import type { AlgorithmSpec } from '../types'
+
+export const kmeans: AlgorithmSpec = {
+  id: 'kmeans',
+  title: 'K-середніх',
+  titleEn: 'K-Means',
+  tagline: 'Ділить точки на K згустків навколо центрів; швидко, але любить кулясті кластери',
+  task: 'clustering',
+  category: 'clustering',
+  sklearnClass: 'sklearn.cluster.KMeans',
+  params: [
+    {
+      name: 'n_clusters',
+      label: 'Кількість кластерів (K)',
+      short: 'Скільки центрів шукати. K задаєш ти — алгоритм не визначає його сам.',
+      kind: 'int',
+      min: 1,
+      max: 15,
+      step: 1,
+      default: 3,
+      tier: 'primary',
+    },
+    {
+      name: 'init',
+      label: 'Ініціалізація центрів',
+      short: 'Як обрати стартові центри. k-means++ розкидає їх розумно; random — випадково.',
+      kind: 'select',
+      options: [
+        { value: 'k-means++', label: 'k-means++' },
+        { value: 'random', label: 'Випадково' },
+      ],
+      default: 'k-means++',
+      tier: 'advanced',
+    },
+    {
+      name: 'max_iter',
+      label: 'Макс. ітерацій',
+      short: 'Скільки разів оновлювати центри до зупинки.',
+      kind: 'int',
+      min: 10,
+      max: 1000,
+      step: 10,
+      default: 300,
+      tier: 'advanced',
+    },
+  ],
+  fixedParams: { n_init: 'auto', random_state: 42 },
+  extras: ['centroids', 'silhouette', 'decision-boundary'],
+  cost: 'fast',
+  presets: ['kmeans-blobs', 'kmeans-aniso-fail', 'kmeans-moons-fail'],
+}

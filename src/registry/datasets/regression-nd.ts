@@ -1,0 +1,62 @@
+import type { DatasetSpec } from '../types'
+
+export const regressionNdDataset: DatasetSpec = {
+  id: 'regression-nd',
+  title: 'Багатовимірна регресія',
+  task: ['regression'],
+  kind: 'generator',
+  generator: {
+    fn: 'make_regression',
+    params: [
+      {
+        name: 'n_samples',
+        label: 'Кількість точок',
+        short: 'Загальна кількість точок у датасеті.',
+        kind: 'int',
+        min: 100,
+        max: 5000,
+        step: 100,
+        default: 500,
+        tier: 'primary',
+      },
+      {
+        name: 'n_features',
+        label: 'Кількість ознак',
+        short: 'Розмірність простору ознак. При >1 доступний вибір ознаки для візуалізації.',
+        kind: 'int',
+        min: 2,
+        max: 20,
+        step: 1,
+        default: 5,
+        tier: 'primary',
+      },
+      {
+        name: 'n_informative',
+        label: 'Інформативних ознак',
+        short: 'Скільки ознак справді впливають на ціль. Має бути ≤ кількості ознак.',
+        kind: 'int',
+        min: 1,
+        max: 10,
+        step: 1,
+        default: 3,
+        tier: 'primary',
+      },
+      {
+        name: 'noise',
+        label: 'Рівень шуму',
+        short: 'Стандартне відхилення шуму навколо цільової залежності.',
+        kind: 'number',
+        min: 0,
+        max: 50,
+        step: 1,
+        default: 10,
+        tier: 'advanced',
+      },
+    ],
+    fixedParams: { random_state: 42 },
+  },
+  description:
+    'Синтетична багатовимірна регресія: керуй кількістю ознак та інформативністю. Крива моделі малюється лише для однієї обраної ознаки.',
+  nFeatures: 5,
+  maxSamples: 5000,
+}

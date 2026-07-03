@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Світла/темна тема без правки компонентів: уся app-палітра — це сіра шкала Tailwind,
+ * перевизначена на CSS-змінні. Темна = стандартні значення gray; світла = ДЗЕРКАЛЬНА шкала
+ * (50↔950, 100↔900, …), тож surfaces (gray-900/950) світлішають, а текст (gray-100/200) темніє.
+ * Централізовано → 0 змін у ~40 компонентах.
+ */
+@layer base {
+  :root {
+    /* Світла тема — дзеркальна шкала. */
+    --gray-50: 3 7 18;
+    --gray-100: 17 24 39;
+    --gray-200: 31 41 55;
+    --gray-300: 55 65 81;
+    --gray-400: 75 85 99;
+    --gray-500: 107 114 128;
+    --gray-600: 156 163 175;
+    --gray-700: 209 213 219;
+    --gray-800: 229 231 235;
+    --gray-900: 243 244 246;
+    --gray-950: 249 250 251;
+  }
+  .dark {
+    /* Темна тема — стандартна шкала Tailwind gray. */
+    --gray-50: 249 250 251;
+    --gray-100: 243 244 246;
+    --gray-200: 229 231 235;
+    --gray-300: 209 213 219;
+    --gray-400: 156 163 175;
+    --gray-500: 107 114 128;
+    --gray-600: 75 85 99;
+    --gray-700: 55 65 81;
+    --gray-800: 31 41 55;
+    --gray-900: 17 24 39;
+    --gray-950: 3 7 18;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-gray-950 text-gray-100;
+}
+
+/* Мінімальна типографіка для markdown-контенту (без @tailwindcss/typography). */
+.prose-mlflow h1 {
+  @apply mb-2 mt-1 text-lg font-bold text-gray-100;
+}
+.prose-mlflow h2 {
+  @apply mb-1.5 mt-4 text-base font-semibold text-gray-100;
+}
+.prose-mlflow p {
+  @apply my-2;
+}
+.prose-mlflow ul {
+  @apply my-2 list-disc pl-5;
+}
+.prose-mlflow ol {
+  @apply my-2 list-decimal pl-5;
+}
+.prose-mlflow li {
+  @apply my-0.5;
+}
+.prose-mlflow strong {
+  @apply font-semibold text-gray-100;
+}
+.prose-mlflow code {
+  @apply rounded bg-gray-800 px-1 py-0.5 text-xs text-blue-300;
+}
+.prose-mlflow table {
+  @apply my-3 w-full border-collapse text-xs;
+}
+.prose-mlflow th,
+.prose-mlflow td {
+  @apply border border-gray-700 px-2 py-1 text-left;
+}
+.prose-mlflow th {
+  @apply bg-gray-800 text-gray-200;
+}
+.prose-mlflow .katex-display {
+  @apply my-2 overflow-x-auto;
+}

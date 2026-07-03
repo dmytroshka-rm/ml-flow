@@ -1,0 +1,51 @@
+import type { AlgorithmSpec } from '../types'
+
+export const knnRegressor: AlgorithmSpec = {
+  id: 'knn-regressor',
+  title: 'k найближчих сусідів (регресія)',
+  titleEn: 'k-NN Regressor',
+  tagline: 'Прогноз = середнє значення цілі k найближчих сусідів',
+  task: 'regression',
+  category: 'neighbors',
+  sklearnClass: 'sklearn.neighbors.KNeighborsRegressor',
+  params: [
+    {
+      name: 'n_neighbors',
+      label: 'Кількість сусідів (k)',
+      short: 'Скільки найближчих точок усереднюються. Мале k — гнучко (східчасто), велике — гладко.',
+      kind: 'int',
+      min: 1,
+      max: 50,
+      step: 1,
+      default: 5,
+      tier: 'primary',
+    },
+    {
+      name: 'weights',
+      label: 'Ваги сусідів',
+      short: 'uniform — рівне усереднення; distance — ближчі сусіди важать більше.',
+      kind: 'select',
+      options: [
+        { value: 'uniform', label: 'Рівні (uniform)' },
+        { value: 'distance', label: 'За відстанню (distance)' },
+      ],
+      default: 'uniform',
+      tier: 'primary',
+    },
+    {
+      name: 'p',
+      label: 'Метрика відстані (p)',
+      short: 'p=1 — манхеттенська відстань, p=2 — евклідова.',
+      kind: 'int',
+      min: 1,
+      max: 2,
+      step: 1,
+      default: 2,
+      tier: 'advanced',
+    },
+  ],
+  fixedParams: {},
+  extras: ['regression-curve'],
+  cost: 'fast',
+  presets: ['knn-reg-underfit', 'knn-reg-balanced', 'knn-reg-overfit'],
+}

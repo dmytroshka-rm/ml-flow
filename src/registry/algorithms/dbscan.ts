@@ -1,0 +1,50 @@
+import type { AlgorithmSpec } from '../types'
+
+export const dbscan: AlgorithmSpec = {
+  id: 'dbscan',
+  title: 'DBSCAN',
+  titleEn: 'DBSCAN',
+  tagline: 'Кластери за щільністю: знаходить згустки будь-якої форми і позначає шум',
+  task: 'clustering',
+  category: 'clustering',
+  sklearnClass: 'sklearn.cluster.DBSCAN',
+  params: [
+    {
+      name: 'eps',
+      label: 'Радіус сусідства (eps)',
+      short: 'Максимальна відстань між сусідами. Найважливіший слайдер: замалий → усе шум, завеликий → один кластер.',
+      kind: 'number',
+      min: 0.01,
+      max: 5,
+      step: 0.01,
+      default: 0.5,
+      tier: 'primary',
+    },
+    {
+      name: 'min_samples',
+      label: 'Мінімум сусідів',
+      short: 'Скільки точок має бути в радіусі, щоб точка стала ядром кластера.',
+      kind: 'int',
+      min: 1,
+      max: 50,
+      step: 1,
+      default: 5,
+      tier: 'primary',
+    },
+    {
+      name: 'metric',
+      label: 'Метрика відстані',
+      short: 'Як міряти відстань між точками.',
+      kind: 'select',
+      options: [
+        { value: 'euclidean', label: 'Евклідова' },
+        { value: 'manhattan', label: 'Манхеттенська' },
+      ],
+      default: 'euclidean',
+      tier: 'advanced',
+    },
+  ],
+  extras: ['silhouette'],
+  cost: 'fast',
+  presets: ['dbscan-moons', 'dbscan-noise', 'dbscan-blobs'],
+}

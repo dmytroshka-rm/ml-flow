@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="uk" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ML Flow — інтерактивний плейграунд машинного навчання</title>
+    <meta
+      name="description"
+      content="Браузерна платформа для вивчення ML: реальний scikit-learn через Pyodide, живі межі рішень, метрики й пояснення українською. Без бекенду."
+    />
+    <meta property="og:title" content="ML Flow" />
+    <meta
+      property="og:description"
+      content="Інтерактивний плейграунд машинного навчання: крути гіперпараметри й бач результат наживо."
+    />
+    <meta property="og:type" content="website" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1220'/%3E%3Ccircle cx='9' cy='11' r='3' fill='%2388CCEE'/%3E%3Ccircle cx='9' cy='22' r='3' fill='%23CC6677'/%3E%3Ccircle cx='23' cy='16' r='3' fill='%23DDCC77'/%3E%3Cpath d='M12 11 L20 15 M12 22 L20 17' stroke='%23e5e7eb' stroke-width='1.6'/%3E%3C/svg%3E"
+    />
+    <script>
+      // No-flash: виставити тему до бандла. Дефолт — темна (як у store), light лише якщо збережено.
+      try {
+        document.documentElement.classList.toggle(
+          'dark',
+          localStorage.getItem('mlflow:theme') !== 'light',
+        )
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
